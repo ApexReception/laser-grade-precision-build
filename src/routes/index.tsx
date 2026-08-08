@@ -1,24 +1,87 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Nav } from "@/components/site/Nav";
+import { Hero } from "@/components/site/Hero";
+import { Services } from "@/components/site/Services";
+import { Why } from "@/components/site/Why";
+import { Work } from "@/components/site/Work";
+import { ServiceArea } from "@/components/site/ServiceArea";
+import { Testimonials } from "@/components/site/Testimonials";
+import { Contact } from "@/components/site/Contact";
+import { Footer } from "@/components/site/Footer";
+import { StickyCallBar } from "@/components/site/StickyCallBar";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const TITLE = "Excavation & Grading Contractor in Albion, NY | Laser Grade";
+const DESCRIPTION =
+  "Laser Grade: grading, excavation and sitework contractor in Albion, NY. Specializing in new water line installation, water meters, inspections and restorations across Western New York.";
+
 export const Route = createFileRoute("/")({
   component: Index,
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          "@id": "https://lasergrade.example/#business",
+          name: "Laser Grade",
+          description:
+            "Grading, excavation and sitework contractor specializing in new water line installation.",
+          telephone: "+1-585-402-2263",
+          email: "LaserGradeCo@gmail.com",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "12007 West County House Rd",
+            addressLocality: "Albion",
+            addressRegion: "NY",
+            postalCode: "14411",
+            addressCountry: "US",
+          },
+          areaServed: [
+            { "@type": "AdministrativeArea", name: "Orleans County, NY" },
+            { "@type": "AdministrativeArea", name: "Western New York" },
+            { "@type": "City", name: "Rochester" },
+          ],
+          founder: { "@type": "Person", name: "Jason Pilon" },
+          knowsAbout: [
+            "New water line installation",
+            "Excavation",
+            "Grading and sitework",
+            "Water meters",
+            "Inspections",
+            "Restorations",
+          ],
+        }),
+      },
+    ],
+  }),
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background">
+      <Nav />
+      <main>
+        <Hero />
+        <Services />
+        <Why />
+        <Work />
+        <ServiceArea />
+        <Testimonials />
+        <Contact />
+      </main>
+      <Footer />
+      <StickyCallBar />
     </div>
   );
 }
