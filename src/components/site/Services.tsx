@@ -27,11 +27,11 @@ export function Services() {
               <Reveal
                 key={s.id}
                 delay={i * 70}
-                className={cn(flagship && "sm:col-span-2 lg:row-span-2")}
+                className={cn(flagship && "sm:col-span-2 lg:col-span-3")}
               >
                 <article
                   className={cn(
-                    "group relative flex h-full flex-col p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-9",
+                    "group relative flex h-full flex-col p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-9 lg:p-12",
                     flagship ? "bg-ink text-ink-foreground" : "bg-card",
                   )}
                 >
