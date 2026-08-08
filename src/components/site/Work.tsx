@@ -50,7 +50,7 @@ export function Work() {
         />
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Reveal className="sm:col-span-2">
+          <Reveal>
             <BeforeAfter before={beforeImg} after={afterImg} label="Residential water line" />
             <p className="mt-2 text-[0.65rem] uppercase tracking-[0.22em] text-muted-foreground">
               Placeholder — residential water line &amp; restoration
