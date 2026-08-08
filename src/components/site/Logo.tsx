@@ -19,7 +19,7 @@ export function Logo({
     <div className={cn("relative inline-block select-none", className)}>
       <span
         className={cn(
-          "relative block font-display font-600 uppercase leading-none tracking-[0.14em]",
+          "relative block font-display font-semibold uppercase leading-none tracking-[0.14em]",
           sizes[size],
         )}
       >
