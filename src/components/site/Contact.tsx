@@ -44,7 +44,9 @@ export function Contact() {
           _captcha: "false",
         }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      // formsubmit answers 200 even when it did not send (e.g. "needs Activation").
+      const answer = await res.json();
+      if (!res.ok || String(answer.success) !== "true") throw new Error(String(res.status));
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -226,8 +228,7 @@ export function Contact() {
                 </div>
                 {status === "error" && (
                   <p className="border border-primary/40 bg-primary/5 px-4 py-3 text-xs leading-relaxed text-foreground">
-                    Couldn&apos;t send right now — call {PHONE} or email {EMAIL} and we&apos;ll
-                    get you booked the old-fashioned way.
+                    Please call {PHONE}.
                   </p>
                 )}
                 <button

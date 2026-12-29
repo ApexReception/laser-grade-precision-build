@@ -33,8 +33,8 @@ const PROJECTS = [
   },
   {
     img: galMeterPit,
-    label: "Meter Pit Replacement",
-    alt: "Water meter pit set in a restored lawn strip",
+    label: "Catch Basin & Drainage",
+    alt: "Catch basin set in a lawn, with its grate and two shovels beside it",
   },
   {
     img: galDrainage,
@@ -53,8 +53,8 @@ const PROJECTS = [
   },
   {
     img: galTapIn,
-    label: "Municipal Tap-In",
-    alt: "Water main tap and gooseneck connection in an open trench",
+    label: "Underground Pipe Connection",
+    alt: "White PVC drain pipe with a branch connection in an open trench",
   },
 ];
 

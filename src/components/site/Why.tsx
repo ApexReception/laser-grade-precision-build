@@ -1,4 +1,5 @@
-import { Crosshair, ShieldCheck, MapPin, Sprout } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Crosshair, Droplets, MapPin, Sprout } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { Reveal } from "./Reveal";
 
@@ -8,10 +9,11 @@ const POINTS = [
     title: "Laser-Guided Precision",
     body: "Grade is set with laser equipment, not eyeballed. Slopes drain the way they were engineered to.",
   },
+  // "Licensed & Insured" can come back here once Jason confirms it.
   {
-    icon: ShieldCheck,
-    title: "Licensed & Insured",
-    body: "Fully covered and code-compliant on every municipal water and sewer connection we touch.",
+    icon: Droplets,
+    title: "Water Line Specialist",
+    body: "We specialize in new water line installation. Excavation, plumbing, water meters, inspections and restorations.",
   },
   {
     icon: MapPin,
@@ -24,6 +26,49 @@ const POINTS = [
     body: "Backfilled, graded, seeded and raked. We leave your property better than we found it.",
   },
 ];
+
+const STATS = [
+  { value: 15, suffix: "+", label: "Years in the dirt" },
+  { value: 100, suffix: "%", label: "Word-of-mouth referrals" },
+];
+
+function Counter({ value, suffix }: { value: number; suffix: string }) {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const [n, setN] = useState(0);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setN(value);
+      return;
+    }
+    let raf = 0;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries[0]?.isIntersecting) return;
+      io.disconnect();
+      const start = performance.now();
+      const tick = (t: number) => {
+        const p = Math.max(0, Math.min((t - start) / 1200, 1));
+        setN(Math.round(value * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [value]);
+
+  return (
+    <span ref={ref} className="font-display text-5xl font-semibold text-ink-foreground sm:text-6xl">
+      {n}
+      {suffix}
+    </span>
+  );
+}
 
 export function Why() {
   return (
@@ -47,6 +92,18 @@ export function Why() {
           ))}
         </div>
 
+        <div className="mt-20 border-t border-ink-foreground/12 pt-12">
+          <div className="grid max-w-3xl gap-10 sm:grid-cols-2">
+            {STATS.map((s, i) => (
+              <Reveal key={s.label} delay={i * 100}>
+                <Counter value={s.value} suffix={s.suffix} />
+                <p className="mt-2 text-xs uppercase tracking-[0.22em] text-ink-foreground/60">
+                  {s.label}
+                </p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

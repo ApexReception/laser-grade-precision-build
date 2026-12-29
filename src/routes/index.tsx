@@ -40,7 +40,7 @@ export const Route = createFileRoute("/")({
           email: "LaserGradeCo@gmail.com",
           address: {
             "@type": "PostalAddress",
-            streetAddress: "12007 West County House Rd",
+            streetAddress: "12607 West County House Rd",
             addressLocality: "Albion",
             addressRegion: "NY",
             postalCode: "14411",

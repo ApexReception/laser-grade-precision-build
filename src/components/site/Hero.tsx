@@ -25,7 +25,7 @@ export function Hero() {
     <section id="top" className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink">
       <img
         src={heroImg}
-        alt="Compact excavator digging a water line trench at sunset"
+        alt="Compact excavator and skid steer at a dig beside a farm field"
         width={1920}
         height={1088}
         fetchPriority="high"

@@ -11,7 +11,7 @@ import {
 export const PHONE = "(585) 402-2263";
 export const PHONE_HREF = "tel:+15854022263";
 export const EMAIL = "LaserGradeCo@gmail.com";
-export const ADDRESS = "12007 West County House Rd, Albion, NY 14411";
+export const ADDRESS = "12607 West County House Rd, Albion, NY 14411";
 
 export const SERVICES = [
   {

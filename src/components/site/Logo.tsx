@@ -26,7 +26,7 @@ export function Logo({
         Laser Grade
         <span
           aria-hidden
-          className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-primary"
+          className="laser-strike absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-primary"
         />
       </span>
       {tagline ? (
