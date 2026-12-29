@@ -84,6 +84,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Laser Grade is a grading, excavation and sitework contractor in Albion, NY specializing in new water line installation. Serving Orleans County & Western New York.",
       },
       { name: "author", content: "Laser Grade" },
+      // Preview address only. REMOVE this line when the real domain goes on (see README).
+      { name: "robots", content: "noindex, nofollow" },
       { property: "og:site_name", content: "Laser Grade" },
       { property: "og:title", content: "Excavation & Grading Contractor in Albion, NY | Laser Grade" },
       {

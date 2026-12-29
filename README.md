@@ -1,3 +1,5 @@
+**Before the real domain goes on:** delete the `robots` noindex line in `src/routes/__root.tsx` and deploy, or Google will never list the site. It is only there while the site is a preview at laser-grade.veskodev.workers.dev.
+
 # Laser Grade Precision
 
 Build a premium, single-brand marketing website for Laser Grade, a grading, excavation, and sitework contractor based in Albion, NY. The business currently runs entirely on word of mouth — this site needs to be the first digital asset that makes them look like the most professional operation in the region while still feeling like a real, hands-in-the-dirt construction company.
