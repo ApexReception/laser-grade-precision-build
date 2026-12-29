@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://laser-grade.veskodev.workers.dev/sitemap.xml

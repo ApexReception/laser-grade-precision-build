@@ -5,7 +5,6 @@ import { Services } from "@/components/site/Services";
 import { Why } from "@/components/site/Why";
 import { Work } from "@/components/site/Work";
 import { ServiceArea } from "@/components/site/ServiceArea";
-import { Testimonials } from "@/components/site/Testimonials";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
 import { StickyCallBar } from "@/components/site/StickyCallBar";
@@ -23,17 +22,17 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: "https://laser-grade.veskodev.workers.dev/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://laser-grade.veskodev.workers.dev/" }],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
-          "@id": "https://lasergrade.example/#business",
+          "@id": "https://laser-grade.veskodev.workers.dev/#business",
           name: "Laser Grade",
           description:
             "Grading, excavation and sitework contractor specializing in new water line installation.",
@@ -77,7 +76,6 @@ function Index() {
         <Why />
         <Work />
         <ServiceArea />
-        <Testimonials />
         <Contact />
       </main>
       <Footer />
