@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from "react";
 import { Crosshair, ShieldCheck, MapPin, Sprout } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { Reveal } from "./Reveal";
@@ -26,46 +25,6 @@ const POINTS = [
   },
 ];
 
-const STATS = [
-  { value: 15, suffix: "+", label: "Years in the dirt" },
-  { value: 400, suffix: "+", label: "Projects completed" },
-  { value: 100, suffix: "%", label: "Word-of-mouth referrals" },
-];
-
-function Counter({ value, suffix }: { value: number; suffix: string }) {
-  const ref = useRef<HTMLSpanElement | null>(null);
-  const [n, setN] = useState(0);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setN(value);
-      return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      if (!entries[0]?.isIntersecting) return;
-      io.disconnect();
-      const start = performance.now();
-      const tick = (t: number) => {
-        const p = Math.min((t - start) / 1200, 1);
-        setN(Math.round(value * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [value]);
-
-  return (
-    <span ref={ref} className="font-display text-5xl font-semibold text-ink-foreground sm:text-6xl">
-      {n}
-      {suffix}
-    </span>
-  );
-}
-
 export function Why() {
   return (
     <section id="why" className="bg-ink py-24 sm:py-32">
@@ -88,21 +47,6 @@ export function Why() {
           ))}
         </div>
 
-        <div className="mt-20 border-t border-ink-foreground/12 pt-12">
-          <p className="mb-8 text-[0.6rem] uppercase tracking-[0.28em] text-primary">
-            Placeholder figures — supply real numbers before launch
-          </p>
-          <div className="grid gap-10 sm:grid-cols-3">
-            {STATS.map((s, i) => (
-              <Reveal key={s.label} delay={i * 100}>
-                <Counter value={s.value} suffix={s.suffix} />
-                <p className="mt-2 text-xs uppercase tracking-[0.22em] text-ink-foreground/60">
-                  {s.label}
-                </p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
