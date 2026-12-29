@@ -1,41 +1,79 @@
-import { Camera } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { Reveal } from "./Reveal";
 import { BeforeAfter } from "./BeforeAfter";
-import dirt from "@/assets/dirt-texture.jpg";
-import beforeImg from "@/assets/before-yard.jpg";
-import afterImg from "@/assets/after-yard.jpg";
+import baBefore from "@/assets/ba-before.jpg";
+import baAfter from "@/assets/ba-after.jpg";
 import skidsteer from "@/assets/work-skidsteer.jpg";
+import trenchImg from "@/assets/before-yard.jpg";
+import seedImg from "@/assets/after-yard.jpg";
+import galWaterLine from "@/assets/gal-water-line.jpg";
+import galDriveway from "@/assets/gal-driveway.jpg";
+import galFoundation from "@/assets/gal-foundation.jpg";
+import galMeterPit from "@/assets/gal-meter-pit.jpg";
+import galDrainage from "@/assets/gal-drainage.jpg";
+import galClearing from "@/assets/gal-clearing.jpg";
+import galLawn from "@/assets/gal-lawn.jpg";
+import galTapIn from "@/assets/gal-tap-in.jpg";
 
-const SLOTS = [
-  "Water Line Install — Albion",
-  "Driveway Grading — Medina",
-  "Foundation Excavation",
-  "Meter Pit Replacement",
-  "Drainage Trench",
-  "Lot Clearing & Prep",
-  "Lawn Restoration",
-  "Municipal Tap-In",
+const PROJECTS = [
+  {
+    img: galWaterLine,
+    label: "Water Line Install — Albion",
+    alt: "New water service line with brass fittings in an open trench",
+  },
+  {
+    img: galDriveway,
+    label: "Driveway Grading",
+    alt: "Freshly graded gravel driveway leading to a lakefront home",
+  },
+  {
+    img: galFoundation,
+    label: "Foundation Excavation",
+    alt: "Foundation footing excavation cut to grade on a wooded lot",
+  },
+  {
+    img: galMeterPit,
+    label: "Meter Pit Replacement",
+    alt: "Water meter pit set in a restored lawn strip",
+  },
+  {
+    img: galDrainage,
+    label: "Drainage Trench",
+    alt: "Stone drainage trench running along a tree line",
+  },
+  {
+    img: galClearing,
+    label: "Lot Clearing & Prep",
+    alt: "Cleared and rough-graded building lot with skid steer working",
+  },
+  {
+    img: galLawn,
+    label: "Lawn Restoration",
+    alt: "Finished lawn and fresh landscaping at a new build",
+  },
+  {
+    img: galTapIn,
+    label: "Municipal Tap-In",
+    alt: "Water main tap and gooseneck connection in an open trench",
+  },
 ];
 
-function PhotoSlot({ label }: { label: string }) {
+function PhotoTile({ img, label, alt }: { img: string; label: string; alt: string }) {
   return (
-    <div
-      className="group relative flex aspect-4/3 flex-col items-center justify-center overflow-hidden border border-border bg-secondary text-center"
-      style={{ backgroundImage: `url(${dirt})`, backgroundSize: "420px" }}
-    >
-      <div className="absolute inset-0 bg-background/82 transition-colors duration-300 group-hover:bg-background/72" />
-      <div className="relative px-4">
-        <Camera className="mx-auto h-6 w-6 text-earth" strokeWidth={1.5} />
-        <p className="mt-3 font-display text-sm font-semibold uppercase tracking-[0.16em] text-foreground">
-          {label}
-        </p>
-        <p className="mt-1 text-[0.65rem] uppercase tracking-[0.22em] text-muted-foreground">
-          Project photo coming soon
-        </p>
-      </div>
-      <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-primary transition-all duration-300 group-hover:w-full" />
-    </div>
+    <figure className="group relative aspect-4/3 overflow-hidden border border-border bg-ink">
+      <img
+        src={img}
+        alt={alt}
+        loading="lazy"
+        width={800}
+        height={600}
+        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+      />
+      <figcaption className="absolute inset-x-0 bottom-0 bg-ink/85 px-3 py-2 text-[0.62rem] uppercase tracking-[0.18em] text-ink-foreground">
+        {label}
+      </figcaption>
+      <span className="absolute left-0 top-0 h-0.5 w-0 bg-primary transition-all duration-300 group-hover:w-full" />
+    </figure>
   );
 }
 
@@ -46,38 +84,40 @@ export function Work() {
         <SectionHeading
           eyebrow="Our work"
           title="Straight Lines, Clean Finishes"
-          intro="Job photography is being shot now. Drag the sliders below to see what a Laser Grade restoration looks like."
+          intro="Real jobs from around Orleans County. Drag the slider to watch a yard go from graded dirt to finished lawn — same house, same season."
         />
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Reveal>
-            <BeforeAfter before={beforeImg} after={afterImg} label="Residential water line" />
+            <BeforeAfter before={baBefore} after={baAfter} label="Lawn install" />
             <p className="mt-2 text-[0.65rem] uppercase tracking-[0.22em] text-muted-foreground">
-              Placeholder — residential water line &amp; restoration
+              Same yard — graded, seeded, grown in
             </p>
           </Reveal>
           <Reveal delay={80}>
-            <img
-              src={skidsteer}
-              alt="White skid steer loader on a freshly graded dirt lot"
-              loading="lazy"
-              width={1200}
-              height={900}
-              className="aspect-4/3 w-full object-cover"
+            <PhotoTile
+              img={skidsteer}
+              label="Site Prep & Grading"
+              alt="Skid steer and truck working a water line trench along a residential street"
             />
-            <p className="mt-2 text-[0.65rem] uppercase tracking-[0.22em] text-muted-foreground">
-              Placeholder — site prep &amp; grading
-            </p>
           </Reveal>
-          <Reveal delay={140}>
-            <BeforeAfter before={beforeImg} after={afterImg} label="Trench restoration" />
-            <p className="mt-2 text-[0.65rem] uppercase tracking-[0.22em] text-muted-foreground">
-              Placeholder — trench backfill &amp; seed
-            </p>
+          <Reveal delay={120}>
+            <PhotoTile
+              img={trenchImg}
+              label="Water Line Going In"
+              alt="Open trench with new water service line crossing a residential lawn"
+            />
           </Reveal>
-          {SLOTS.map((label, i) => (
-            <Reveal key={label} delay={(i % 4) * 70}>
-              <PhotoSlot label={label} />
+          <Reveal delay={160}>
+            <PhotoTile
+              img={seedImg}
+              label="Trench Backfill & Seed"
+              alt="Backfilled trench line graded smooth and seeded for regrowth"
+            />
+          </Reveal>
+          {PROJECTS.map((p, i) => (
+            <Reveal key={p.label} delay={(i % 4) * 70}>
+              <PhotoTile img={p.img} label={p.label} alt={p.alt} />
             </Reveal>
           ))}
         </div>
